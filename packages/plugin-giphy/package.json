@@ -1,0 +1,34 @@
+{
+    "name": "@sharkord/plugin-giphy",
+    "version": "1.0.0",
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "sharkord": {
+        "entry": "index.js",
+        "author": "Antigravity",
+        "description": "Natively embed Giphy images directly into the chat interface."
+    },
+    "type": "module",
+    "scripts": {
+        "build": "bun build src/index.tsx --outdir dist --target browser --minify --format esm --external react --external react-dom --external lucide-react --external @sharkord/plugin-sdk --external @sharkord/ui --external @sharkord/shared",
+        "dev": "bun run build --watch"
+    },
+    "dependencies": {
+        "@giphy/js-fetch-api": "^5.6.0",
+        "@giphy/react-components": "^9.6.0"
+    },
+    "peerDependencies": {
+        "@sharkord/plugin-sdk": "workspace:*",
+        "@sharkord/shared": "workspace:*",
+        "@sharkord/ui": "workspace:*",
+        "lucide-react": "*",
+        "react": "*",
+        "react-dom": "*"
+    },
+    "devDependencies": {
+        "@types/bun": "latest",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "typescript": "^5.0.0"
+    }
+}
